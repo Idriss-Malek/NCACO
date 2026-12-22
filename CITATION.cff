@@ -17,6 +17,7 @@ keywords:
 - Graph neural networks
 - Local search
 - Unsupervised learning
+- Deep learning
 abstract: Popular heuristics for solving combinatorial optimization problems on graphs, such
   as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search
   and sampling methods. These methods use hand-designed rules to explore the space of feasible
