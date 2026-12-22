@@ -5,6 +5,8 @@ Department of Electrical and Computer Engineering, NYU Tandon School of Engineer
 
 Official code for **NCA-CO** (`ncaco`).
 
+[![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface&logoColor=white)](https://huggingface.co/Idriss-Malek/NCA-CO)
+
 **Preprint** · Link and BibTeX citation coming soon. [Cite the software](CITATION.cff)
 
 ## Abstract
