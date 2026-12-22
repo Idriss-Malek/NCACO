@@ -1,17 +1,40 @@
-# NCA-CO
+# NCA-CO — Neural Cellular Automata for Combinatorial Optimization
 
-Neural Cellular Automata for Combinatorial Optimization
+**Idriss Malek** · **Abdessalam Ed-dib**<br>
+Department of Electrical and Computer Engineering, NYU Tandon School of Engineering
 
-**Preprint** · Link and BibTeX citation coming soon.
+**Preprint** · Link and BibTeX citation coming soon. [Cite the software](CITATION.cff)
 
-Each vertex updates its state from local graph information using a shared neural network.
-Training optimizes the expected objective after an unroll. At inference, parallel
-rollouts explore candidate solutions and retain the best score seen for each graph.
+## Abstract
+
+Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to low-energy samples. However, they do not consistently outperform strong sampling methods and can show a significant decrease in performance on unfamiliar graph families. In this work, we investigate whether a learned neural local rule can compete with both traditional heuristics and neural solvers while also transferring to unseen graph families. We introduce **Neural Cellular Automata for Combinatorial Optimization** (NCA-CO), in which each variable updates its state based on its neighbors’ states using a small neural network shared across the graph. To train this neural rule without labels, we optimize the expected objective value at the end of a multi-step rollout, allowing worsening moves that contribute to a lower final energy. Across seven benchmarks, NCA-CO achieves the best or joint-best result in 20 of 21 time-matched comparisons with the baselines. The learned rule also transfers better to unseen graph families than other neural solvers.
+
+**Keywords** · Neural cellular automata · Combinatorial optimization · Graph neural networks · Local search · Unsupervised learning
 
 ![NCA-CO solving MaxCut on a 4 × 4 grid, with the cut size plotted over 19 steps](assets/maxcut.gif)
 
 On this grid, the cut drops from 20 edges to 18 before reaching all 24 at step 19.
 Dark orange rings mark cells that flipped. Light orange rings mark cells that fired and kept their side.
+
+## Selected results
+
+Across seven benchmarks and three inference budgets, NCA-CO achieved the lowest mean gap or tied for it in **20 of 21 time-matched comparisons**.
+
+### How often did the solver find an optimal solution?
+
+On the three benchmarks where Gurobi certified every optimum, NCA-CO's fast configuration found the optimum more often than DiffUCO and used less time per graph.
+
+| Task | Test set | NCA-CO fast · optimal | DiffUCO · optimal | NCA-CO fast · ms/graph | DiffUCO · ms/graph |
+|---|---|---:|---:|---:|---:|
+| Minimum dominating set | BA-small | **90.2%** | 81.0% | **8.4** | 8.5 |
+| Maximum independent set | RB-small | **86.3%** | 56.2% | **17.4** | 19.1 |
+| Maximum clique | RB-small | **97.9%** | 67.3% | **18.1** | 21.9 |
+
+The paper reports averages over three seeds with 500 test graphs each. Both methods ran on a single NVIDIA A100 (40 GB).
+
+### Does the rule transfer to unfamiliar graphs?
+
+For MaxCut, we trained on Barabási–Albert graphs and tested on random geometric graphs without fine-tuning. NCA-CO fast came within **0.46%** of the reference cut on average, compared with **8.26%** for DiffUCO. The reference is the certified optimum when available, or the best cut found by any evaluated method.
 
 ## How NCA-CO works
 
