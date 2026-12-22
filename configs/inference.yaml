@@ -1,0 +1,35 @@
+batch: 32
+shared:
+  halvings: 3
+  n_anchors: 32
+  p_hi: 0.5
+  p_lo: 0.25
+  c_thr: 0.95
+maxcut-small:
+  fast:   {K: 128, D: 256,  sigma: 0.05, destroy: 0}
+  medium: {K: 128, D: 512,  sigma: 0.05, destroy: 0}
+  slow:   {K: 128, D: 2400, sigma: 0.05, destroy: 48}
+maxcut-large:
+  fast:   {K: 32, D: 1280, sigma: 0, destroy: 48}
+  medium: {K: 32, D: 2200, sigma: 0, destroy: 48}
+  slow:   {K: 64, D: 3500, sigma: 0, destroy: 48}
+mds-small:
+  fast:   {K: 32,  D: 1024, sigma: 0.05, destroy: 0}
+  medium: {K: 64,  D: 1024, sigma: 0,    destroy: 48}
+  slow:   {K: 128, D: 3600, sigma: 0,    destroy: 48}
+mds-large:
+  fast:   {K: 16, D: 2048, sigma: 0.05, destroy: 0}
+  medium: {K: 32, D: 2048, sigma: 0.05, destroy: 0}
+  slow:   {K: 64, D: 5625, sigma: 0.05, destroy: 0}
+mis-small:
+  fast:   {K: 64,  D: 1024, sigma: 0.05, destroy: 0}
+  medium: {K: 128, D: 1024, sigma: 0.05, destroy: 0}
+  slow:   {K: 512, D: 825,  sigma: 0.05, destroy: 0}
+mis-large:
+  fast:   {K: 64, D: 2048, sigma: 0.05, destroy: 0}
+  medium: {K: 32, D: 6656, sigma: 0.05, destroy: 0}
+  slow:   {K: 64, D: 1875, sigma: 0.05, destroy: 0}
+maxcl-small:
+  fast:   {K: 256, D: 128, sigma: 0.05, destroy: 0}
+  medium: {K: 512, D: 116, sigma: 0.05, destroy: 0}
+  slow:   {K: 512, D: 184, sigma: 0.05, destroy: 0}

@@ -1,0 +1,47 @@
+# Each model directory contains seed_123.pt, seed_124.pt and seed_125.pt.
+maxcut-small:
+  data: BA_small
+  problem: maxcut
+  models: maxcut/small-BA
+  T0: 2.0
+  anneal: 10000
+maxcut-large:
+  data: BA_large
+  problem: maxcut
+  models: maxcut/large-BA
+  T0: 2.0
+  anneal: 10000
+mds-small:
+  data: BA_small
+  problem: mds
+  models: mds/small-BA
+  T0: 0.1
+  anneal: 0
+mds-large:
+  data: BA_large
+  problem: mds
+  models: mds/large-BA
+  T0: 0.2
+  anneal: 10000
+mis-small:
+  data: RB_small
+  problem: mis
+  models: mis/small-RB
+  T0: 0.2
+  anneal: 10000
+mis-large:
+  data: RB_large
+  problem: mis
+  models: mis/large-RB
+  T0: 0.2
+  anneal: 20000
+  checkpoint: true
+  fused_val: true
+maxcl-small:
+  data: RB_small_compl
+  problem: mis
+  models: maxcl/small-RB
+  T0: 0.15
+  anneal: 0
+  checkpoint: true
+  fused_val: true

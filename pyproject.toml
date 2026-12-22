@@ -1,0 +1,36 @@
+[project]
+name = "ncaco"
+version = "0.1.0"
+description = "Neural Cellular Automata for Combinatorial Optimization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "triton-windows>=3.8,<3.9; sys_platform == 'win32'",  # for --compile; Linux torch brings its own triton
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+# PyPI's Windows wheels are CPU-only; take CUDA builds from the PyTorch index there.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ncaco"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

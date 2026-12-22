@@ -1,0 +1,134 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{amsmath,tikz}
+\definecolor{takeawaybg}{RGB}{238,238,248}
+\definecolor{takeawayfg}{RGB}{76,79,178}
+\definecolor{summarybg}{RGB}{234,245,236}
+\definecolor{summaryfg}{RGB}{40,120,60}
+\providecolor{spinpos}{RGB}{226,62,140}
+% vertices: index/x/y; edges: a/b
+\def\GV{0/0.15/1.10,1/0.95/1.30,2/1.75/1.00,3/0.55/0.55,4/1.40/0.45,5/0.05/0.05,6/0.90/-0.10,7/1.80/0.05}
+\def\GE{0/1,1/2,0/3,1/3,1/4,2/4,3/4,3/5,5/6,3/6,4/6,4/7,2/7,6/7}
+% \Graph{edges: \GE, or a list in double braces}{states of vertices 0..7}{firing vertices, -1 for none}{vertex radius}
+% states: 0 = -1 (black), 1 = +1 (pink), 2 = re-initialized (grey), 3 / 4 = noisy +1 / -1 (faded)
+\newcommand{\Graph}[4]{%
+  \def\S{#2}%
+  \foreach \i/\x/\y in \GV {\coordinate (g\i) at (\x,\y);}
+  \foreach \a/\b in #1 {%
+    \pgfmathtruncatemacro\sa{{\S}[\a]}\pgfmathtruncatemacro\sb{{\S}[\b]}%
+    \pgfmathtruncatemacro\iscut{(\sa!=2)&&(\sb!=2)&&(mod(\sa,2)!=mod(\sb,2))}%
+    \ifnum\iscut=1 \draw[cutedge] (g\a) -- (g\b); \else \draw[uncutedge] (g\a) -- (g\b); \fi}
+  \foreach \i in {0,...,7} {\pgfmathtruncatemacro\s{{\S}[\i]}\path[spin\s] (g\i) circle [radius=#4];}
+  \foreach \i in {#3} {\ifnum\i>-1 \draw[Fcol, line width=1.1pt] (g\i) circle [radius=#4+1.7pt];\fi}}
+\definecolor{Pcol}{RGB}{0,94,160}   % perception: what a variable sees
+\definecolor{Ucol}{RGB}{0,122,90}   % update: what it does
+\definecolor{Fcol}{RGB}{190,75,0}   % firing: when it acts
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\begin{document}
+  \begin{tikzpicture}[
+  font=\scriptsize,
+  tile/.style={rounded corners=4pt, draw=black!18, fill=black!2.5, line width=0.6pt},
+  ttl/.style={font=\sffamily\bfseries\scriptsize, text=takeawayfg, anchor=base west, inner sep=0pt},
+  tinyt/.style={font=\tiny, text=black!65, inner sep=1pt},
+  arr/.style={-{Stealth[length=4pt,width=3.5pt]}, line width=0.7pt, black!70},
+  cutedge/.style={line width=0.9pt, black!75},
+  uncutedge/.style={line width=0.6pt, black!30, densely dotted},
+  spin0/.style={fill=black!85, draw=white, line width=0.4pt},
+  spin1/.style={fill=spinpos, draw=white, line width=0.4pt},
+  spin2/.style={fill=black!12, draw=black!45, line width=0.5pt},
+  spin3/.style={fill=spinpos!40, draw=white, line width=0.4pt},
+  spin4/.style={fill=black!35, draw=white, line width=0.4pt},
+  gbox/.style={rounded corners=3pt, draw=black!45, line width=0.6pt, fill=white, align=center, inner sep=3pt},
+]
+% ======================= (a) one step =======================
+\draw[tile] (0,0) rectangle (17,-3.35);
+\node[ttl] at (0.25,-0.4) {(a) One step};
+\begin{scope}[shift={(0.45,-2.5)}] \Graph{\GE}{0,0,1,0,0,1,1,1}{-1}{2.9pt} \end{scope}
+\node at (1.37,-2.98) {$x^{(t)}$, cut $6$};
+\draw[arr, Fcol] (2.5,-1.9) -- node[above, font=\scriptsize, text=Fcol] {fire} node[below, tinyt, text=Fcol] {$m_i\!\sim\!\mathrm{Bern}(p_{\mathrm{fire}})$} (4.05,-1.9);
+\begin{scope}[shift={(4.2,-2.5)}] \Graph{\GE}{0,0,1,0,0,1,1,1}{0,5,7}{2.9pt} \end{scope}
+\node at (5.12,-2.98) {firing cells $m_i=1$};
+% the local rule: one firing cell perceives its neighbors, f_theta gives its update
+\node[gbox, draw=Ucol, fill=Ucol!6, text=Ucol, font=\small] (f) at (7.55,-1.9) {$f_\theta$};
+\draw[arr] (6.2,-1.9) -- (f.west);
+\draw[arr] (f.east) -- (9.2,-1.9);
+\coordinate (ci) at (7.55,-1.18);
+\foreach \p/\s in {(6.85,-0.8)/0, (6.8,-1.42)/1, (8.25,-0.8)/1, (8.3,-1.42)/0} {
+  \draw[-{Stealth[length=3pt,width=2.6pt]}, Pcol, line width=0.6pt, shorten >=4.2pt, shorten <=3pt] \p -- (ci);
+  \path[spin\s] \p circle [radius=2.6pt];}
+\path[spin1] (ci) circle [radius=2.6pt];
+\draw[Fcol, line width=1pt] (ci) circle [radius=4.2pt];
+\node[tinyt, text=Pcol, anchor=south] at (7.55,-0.72) {perceive the neighbors $j\in\partial i$};
+\draw[arr, Ucol, line width=0.6pt, shorten <=4.5pt] (ci) -- (f.north);
+\node[tinyt, anchor=north] at (7.55,-2.18) {same rule at every cell};
+\begin{scope}[shift={(9.35,-2.5)}] \Graph{\GE}{1,0,1,0,0,0,1,0}{-1}{2.9pt} \end{scope}
+\node at (10.27,-2.98) {$x^{(t+1)}$, cut $9$};
+% update equation and legend
+\node[anchor=north] at (14.35,-0.55) {$x_i^{(t+1)}=\Pi\bigl(x_i^{(t)}+\textcolor{Fcol}{m_i}\,\textcolor{Ucol}{f_\theta}(\textcolor{Pcol}{z_i})\bigr)$};
+\node[tinyt, anchor=north] at (14.35,-1.0) {$\textcolor{Pcol}{z_i}$: the states of $i$ and of its neighbors};
+\begin{scope}[shift={(11.95,-1.75)}]
+  \path[spin1] (0,0) circle [radius=2.9pt]; \node[anchor=west] at (0.15,0) {$s_i=+1$};
+  \path[spin0] (0,-0.45) circle [radius=2.9pt]; \node[anchor=west] at (0.15,-0.45) {$s_i=-1$};
+  \path[spin1] (0,-0.9) circle [radius=2.9pt]; \draw[Fcol, line width=1.1pt] (0,-0.9) circle [radius=4.6pt];
+  \node[anchor=west] at (0.15,-0.9) {fires at step $t$};
+  \draw[cutedge] (2.55,0) -- (3.05,0); \node[anchor=west] at (3.1,0) {cut edge};
+  \draw[uncutedge] (2.55,-0.45) -- (3.05,-0.45); \node[anchor=west] at (3.1,-0.45) {uncut edge};
+  \node[anchor=west, tinyt] at (1.98,-0.9) {cut = number of cut edges};
+\end{scope}
+% ======================= (b) a rollout =======================
+\draw[tile] (0,-3.55) rectangle (17,-6.5);
+\node[ttl] at (0.25,-3.95) {(b) A rollout: $D$ steps of $f_\theta$ from a random state; the output is the best assignment visited};
+\foreach \k/\t/\s/\c in {0/0/{1,1,1,0,0,0,0,0}/5, 1/32/{1,1,1,0,0,1,0,0}/7, 2/64/{1,1,1,0,1,0,1,0}/8, 3/128/{1,0,1,1,1,1,1,0}/7,
+                         4/256/{1,0,1,1,1,0,1,0}/9, 5/512/{1,0,1,1,1,0,0,0}/9, 6/1024/{1,0,1,0,1,1,1,0}/10} {
+  \pgfmathsetmacro\xo{0.55+2.35*\k}
+  \begin{scope}[shift={(\xo,-5.65)}, scale=0.78] \Graph{\GE}{\s}{-1}{2.4pt} \end{scope}
+  \node at (\xo+0.72,-4.35) {$t=\t$};
+  \node at (\xo+0.72,-6.08) {cut $\c$};
+  \ifnum\k<6 \draw[arr, Ucol] (\xo+1.6,-5.2) -- node[above, tinyt, text=Ucol] {$f_\theta$} (\xo+2.25,-5.2); \fi
+}
+\draw[summaryfg, line width=0.9pt, rounded corners=3pt] (14.62,-5.85) rectangle (16.15,-4.52);
+\node[star, star points=5, star point ratio=2.3, fill=summaryfg, inner sep=0pt, minimum size=8pt] at (16.15,-4.52) {};
+\node[font=\scriptsize\bfseries, text=summaryfg] at (16.6,-6.08) {best};
+\node[tinyt] at (7.6+0.72,-6.3) {a step may lower the cut};
+% ======================= (c) training =======================
+\draw[tile] (0,-6.7) rectangle (17,-10.6);
+\node[ttl] at (0.25,-7.1) {(c) Training from a persistent pool};
+% pool
+\node[font=\scriptsize] at (1.3,-7.5) {pool $\mathcal B$};
+\foreach \d in {2,1} {\draw[black!45, fill=white, line width=0.5pt, rounded corners=2pt] (0.55+0.1*\d,-9.0+0.1*\d) rectangle (1.95+0.1*\d,-7.85+0.1*\d);}
+\draw[black!45, fill=white, line width=0.5pt, rounded corners=2pt] (0.55,-9.0) rectangle (1.95,-7.85);
+\begin{scope}[shift={(0.76,-8.8)}, scale=0.55] \Graph{\GE}{1,1,1,0,1,0,1,0}{-1}{1.9pt} \end{scope}
+\node[tinyt] at (1.3,-9.25) {(instance, state)};
+% perturb
+\draw[black!45, densely dashed, rounded corners=3pt, line width=0.6pt] (2.9,-7.35) rectangle (8.1,-9.95);
+\node[font=\scriptsize\bfseries] at (5.5,-7.55) {perturb};
+\draw[arr] (2.25,-8.4) -- node[above, tinyt, align=center] {draw\\$B$} (2.9,-8.4);
+\begin{scope}[shift={(3.2,-8.8)}, scale=0.55] \Graph{\GE}{1,3,1,4,1,0,3,0}{-1}{1.9pt} \end{scope}
+\begin{scope}[shift={(5.0,-8.8)}, scale=0.55]
+  \draw[black!55, densely dashed, line width=0.5pt] (0.5,0.25) ellipse [x radius=0.75, y radius=0.6];
+  \Graph{\GE}{1,1,1,2,1,2,2,0}{-1}{1.9pt}
+\end{scope}
+\begin{scope}[shift={(6.8,-8.8)}, scale=0.55]
+  \foreach \i/\x/\y in \GV {\coordinate (g\i) at (\x,\y);}
+  \foreach \a/\b in {0/1,5/6} {\draw[Fcol!70, line width=0.6pt, densely dashed] (g\a) -- (g\b);
+    \node[text=Fcol, font=\tiny, inner sep=0pt] at ($(g\a)!0.5!(g\b)$) {$\times$};}
+  \foreach \a/\b in {0/5,1/6} {\draw[takeawayfg!30, line width=2.4pt] (g\a) -- (g\b);}
+  \Graph{{1/2,0/3,1/3,1/4,2/4,3/4,3/5,3/6,4/6,4/7,2/7,6/7,0/5,1/6}}{1,1,1,0,1,0,1,0}{-1}{1.9pt}
+\end{scope}
+\foreach \x/\a/\b in {3.7/temperature/{$x\leftarrow\Pi(x+\sigma\zeta)$}, 5.5/destroy/{reset some cells}, 7.3/reoptimize/{rewire $G\to G'$,\\keep $x$}} {
+  \node at (\x,-9.2) {\a};
+  \node[tinyt, align=center, anchor=north] at (\x,-9.36) {\b};}
+% unroll
+\draw[black!45, rounded corners=3pt, line width=0.6pt, fill=white] (8.6,-7.35) rectangle (12.75,-9.95);
+\node[font=\scriptsize\bfseries] at (10.67,-7.55) {unroll};
+\draw[arr] (8.1,-8.4) -- (8.6,-8.4);
+\begin{scope}[shift={(8.9,-8.8)}, scale=0.55] \Graph{\GE}{1,1,1,2,1,2,2,0}{-1}{1.9pt} \end{scope}
+\begin{scope}[shift={(11.5,-8.8)}, scale=0.55] \Graph{\GE}{1,0,1,0,1,1,1,0}{-1}{1.9pt} \end{scope}
+\draw[arr, Ucol] (10.0,-8.4) -- node[above, tinyt, text=Ucol] {$N$ steps of (a)} (11.4,-8.4);
+\node at (9.43,-9.2) {$x^{(0)}$}; \node at (12.03,-9.2) {$x^{(N)}$};
+% loss
+\node[gbox, text width=3.0cm] (L) at (15.0,-8.4) {\textbf{loss}: relaxed energy of the final readout\\[2pt] $\widehat H_G\bigl(p(x^{(N)})\bigr)/Z_G$};
+\draw[arr] (12.75,-8.4) -- (L.west);
+\draw[arr, black!55, densely dashed] (L.north) -- (L.north |- 0,-7.12) -- node[above, tinyt] {backpropagate through the $N$ steps, update $\theta$} (12.2,-7.12) -- (12.2,-7.35);
+\draw[arr, black!55] (10.67,-9.95) -- (10.67,-10.2) -- node[below, tinyt] {write the final states back (detached)} (1.3,-10.2) -- (1.3,-9.42);
+\end{tikzpicture}
+\end{document}
