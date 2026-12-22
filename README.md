@@ -1,7 +1,9 @@
-# Neural Cellular Automata for Combinatorial Optimization
+# NCA-CO: Neural Cellular Automata for Combinatorial Optimization
 
 **Idriss Malek** · **Abdessalam Ed-dib**<br>
 Department of Electrical and Computer Engineering, NYU Tandon School of Engineering
+
+Official code for **NCA-CO** (`ncaco`).
 
 **Preprint** · Link and BibTeX citation coming soon. [Cite the software](CITATION.cff)
 
