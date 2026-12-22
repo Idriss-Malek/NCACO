@@ -1,6 +1,4 @@
-# NCA-CO
-
-Neural Cellular Automata for Combinatorial Optimization
+# Neural Cellular Automata for Combinatorial Optimization
 
 **Preprint** · Link and BibTeX citation coming soon.
 
