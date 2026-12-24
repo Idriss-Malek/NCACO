@@ -8,7 +8,7 @@ Official code for **NCA-CO** (`ncaco`).
 [![arXiv:2612.37874](https://img.shields.io/badge/arXiv-2612.37874-b31b1b)](https://arxiv.org/abs/2612.37874)
 [![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface&logoColor=white)](https://huggingface.co/Idriss-Malek/NCA-CO)
 
-[Paper PDF](https://arxiv.org/pdf/2612.37874) · [BibTeX](#citation) · [Citation metadata](CITATION.cff)
+[Project website](https://idriss-malek.github.io/NCACO/) · [Paper PDF](https://arxiv.org/pdf/2612.37874) · [BibTeX](#citation) · [Citation metadata](CITATION.cff)
 
 ## Abstract
 
