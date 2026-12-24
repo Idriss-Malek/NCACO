@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCA-CO — Neural Cellular Automata for Combinatorial Optimization</title>
+<meta name="description" content="NCA-CO learns a local search rule for MaxCut, minimum dominating set, maximum independent set and maximum clique. Explore the paper, code and pretrained models.">
+<link rel="canonical" href="https://idriss-malek.github.io/NCACO/">
+<meta name="citation_title" content="Neural Cellular Automata for Combinatorial Optimization">
+<meta name="citation_author" content="Idriss Malek">
+<meta name="citation_author" content="Abdessalam Ed-dib">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_doi" content="10.48550/arXiv.2612.37874">
+<meta name="citation_arxiv_id" content="2612.37874">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Neural Cellular Automata for Combinatorial Optimization",
+  "alternateName": "NCA-CO",
+  "author": [
+    {"@type": "Person", "name": "Idriss Malek"},
+    {"@type": "Person", "name": "Abdessalam Ed-dib"}
+  ],
+  "datePublished": "2026",
+  "url": "https://arxiv.org/abs/2612.37874",
+  "sameAs": "https://doi.org/10.48550/arXiv.2612.37874",
+  "mainEntityOfPage": "https://idriss-malek.github.io/NCACO/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://arxiv.org/pdf/2612.37874"
+  },
+  "keywords": [
+    "Neural cellular automata", "Combinatorial optimization", "Graph neural networks",
+    "Deep learning", "Learned local search",
+    "Unsupervised learning", "MaxCut", "Minimum dominating set",
+    "Maximum independent set", "Maximum clique"
+  ],
+  "subjectOf": [
+    {"@type": "SoftwareSourceCode", "codeRepository": "https://github.com/Idriss-Malek/NCACO"},
+    {"@type": "WebPage", "name": "NCA-CO pretrained models", "url": "https://huggingface.co/Idriss-Malek/NCA-CO"}
+  ]
+}
+</script>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">NCA-CO</a>
+<a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+<a href="https://arxiv.org/abs/2612.37874" class="preprint">arXiv:2612.37874 ↗</a>
+</nav></header>
+<main class="wrap">
+<div class="hero">
+<div class="intro">
+<h1>Neural Cellular<br>Automata for<br><em>Combinatorial<br>Optimization</em></h1>
+<p class="authors">Idriss Malek <span>·</span> Abdessalam Ed-dib</p>
+<p class="school">NYU Tandon School of Engineering</p>
+<div class="actions">
+<a class="primary" href="https://arxiv.org/pdf/2612.37874"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6m-6 4h6"/></svg>Paper</a>
+<a href="https://github.com/Idriss-Malek/NCACO"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a href="https://huggingface.co/Idriss-Malek/NCA-CO"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>Models</a>
+</div></div>
+<figure class="demo" aria-label="Recorded MaxCut rollout on a four by four grid">
+<div class="board">
+<div class="status"><h2>MaxCut rollout</h2><div>Cut <b id="score">9</b><span> / 24</span></div></div>
+<svg id="grid" viewBox="0 0 320 320" role="img" aria-label="Grid with sixteen nodes. Blue edges connect nodes on opposite sides of the cut."></svg>
+<div class="legend"><span><i></i>Cut edge</span><span><i></i>Uncut edge</span><span><i></i>Firing cell</span></div>
+</div>
+<div class="controls">
+<button id="play" type="button" aria-label="Play rollout"></button>
+<button id="back" aria-label="Previous step">‹</button>
+<input type="range" id="step" min="0" max="19" value="0" aria-label="Rollout step">
+<button id="next" aria-label="Next step">›</button>
+<output for="step" id="counter">Step 00 / 19</output>
+</div>
+<noscript>Enable JavaScript to replay the 20 recorded states.</noscript>
+</figure>
+</div>
+<section id="abstract"><h2><small>01</small>Abstract</h2><div class="prose"><p>Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to low-energy samples. However, they do not consistently outperform strong sampling methods and can show a significant decrease in performance on unfamiliar graph families.</p><p>In this work, we investigate whether a learned neural local rule can compete with both traditional heuristics and neural solvers while also transferring to unseen graph families. We introduce Neural Cellular Automata for Combinatorial Optimization (NCA-CO), in which each variable updates its state based on its neighbors’ states using a small neural network shared across the graph. To train this neural rule without labels, we optimize the expected objective value at the end of a multi-step rollout, allowing worsening moves that contribute to a lower final energy.</p><p>Across seven benchmarks, NCA-CO achieves the best or joint-best result in 20 of 21 time-matched comparisons with the baselines. The learned rule also transfers better to unseen graph families than other neural solvers.</p>
+<dl class="topics">
+  <dt>Keywords</dt>
+  <dd><span>Neural cellular automata,</span> <span>Combinatorial optimization,</span> <span>Graph neural networks,</span> <span>Deep learning,</span> <span>Learned local search,</span> <span>Unsupervised learning</span></dd>
+  <dt>Problems</dt>
+  <dd><span>MaxCut,</span> <span>Maximum independent set,</span> <span>Minimum dominating set,</span> <span>Maximum clique</span></dd>
+</dl>
+</div></section>
+<section id="method"><h2><small>02</small>Method</h2><div>
+<p>Each vertex is a cell. When it fires, a shared neural network reads its state and the states of its neighbors, then updates the cell’s memory. Training scores the solution after 48 steps, so an intermediate move can make the score worse and still help the search.</p>
+<p>In the <a href="#top">recorded rollout</a>, the cut falls from 20 to 18 edges before reaching the optimum of 24. At inference, NCA-CO runs several searches in parallel and keeps the best assignment it visits.</p>
+<a href="method.pdf" class="diagram"><img loading="lazy" src="method.png" alt="One local update, an example rollout and the training loop with a persistent pool of states.">View full diagram (PDF) ↗</a>
+</div></section>
+<section id="results"><h2><small>03</small>Results</h2><div>
+<p>Across seven benchmarks and three inference budgets, NCA-CO had the lowest mean gap to the reference solution or tied for it in <strong>20 of 21</strong> time-matched comparisons.</p>
+<h3>How often did the solver find the optimum?</h3>
+<p class="note">On these three benchmarks, Gurobi certified every optimum. Each bar shows the percentage of graphs solved optimally across three test sets of 500 graphs each.</p>
+<div class="key"><span>NCA-CO fast</span><span>DiffUCO</span></div>
+<div id="bars"><div class="pair">Minimum dominating set <span>· BA-small</span><div><i style="width:90.2%"></i><span class="sr">NCA-CO fast </span>90.2%</div><div><i style="width:81.0%"></i><span class="sr">DiffUCO </span>81.0%</div></div><div class="pair">Maximum independent set <span>· RB-small</span><div><i style="width:86.3%"></i><span class="sr">NCA-CO fast </span>86.3%</div><div><i style="width:56.2%"></i><span class="sr">DiffUCO </span>56.2%</div></div><div class="pair">Maximum clique <span>· RB-small</span><div><i style="width:97.9%"></i><span class="sr">NCA-CO fast </span>97.9%</div><div><i style="width:67.3%"></i><span class="sr">DiffUCO </span>67.3%</div></div></div>
+<h3>Transfer to unseen graphs</h3>
+<p>On random geometric graphs, the MaxCut model trained on Barabási–Albert graphs came within <strong>0.46%</strong> of the reference cut on average without fine-tuning. DiffUCO’s mean gap was 8.26%. The reference is the certified optimum when available, or the best cut found by the evaluated methods.</p>
+<a href="https://arxiv.org/pdf/2612.37874">See full results in the paper ↗</a>
+</div></section>
+<section id="citation"><h2><small>04</small>Citation</h2><div class="bib">
+<div><span>BibTeX</span><button id="copy">Copy citation</button></div>
+<pre><code>@misc{malek2026neuralcellularautomata,
+  title         = {Neural Cellular Automata for Combinatorial Optimization},
+  author        = {Idriss Malek and Abdessalam Ed-dib},
+  year          = {2026},
+  eprint        = {2612.37874},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.37874}
+}</code></pre></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="26" height="26" alt="">NCA-CO</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
