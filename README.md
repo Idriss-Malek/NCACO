@@ -5,9 +5,10 @@ Department of Electrical and Computer Engineering, NYU Tandon School of Engineer
 
 Official code for **NCA-CO** (`ncaco`).
 
+[![arXiv:2612.37874](https://img.shields.io/badge/arXiv-2612.37874-b31b1b)](https://arxiv.org/abs/2612.37874)
 [![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface&logoColor=white)](https://huggingface.co/Idriss-Malek/NCA-CO)
 
-**Preprint** · Link and BibTeX citation coming soon. [Cite the software](CITATION.cff)
+[Paper PDF](https://arxiv.org/pdf/2612.37874) · [BibTeX](#citation) · [Citation metadata](CITATION.cff)
 
 ## Abstract
 
@@ -118,3 +119,19 @@ evaluation are intended for GPUs.
 - [benchmarks.yaml](configs/benchmarks.yaml) maps benchmarks to datasets, trained models and entropy schedules.
 - [training.yaml](configs/training.yaml) sets the shared optimization and pool parameters.
 - [inference.yaml](configs/inference.yaml) defines the 21 paper budgets. K is the initial rollout count, D is the step count, sigma controls update noise and destroy is the reset period in steps. Zero disables resets.
+
+## Citation
+
+If you use NCA-CO in your research, please cite [the preprint](https://arxiv.org/abs/2612.37874).
+
+```bibtex
+@misc{malek2026neuralcellularautomata,
+  title         = {Neural Cellular Automata for Combinatorial Optimization},
+  author        = {Idriss Malek and Abdessalam Ed-dib},
+  year          = {2026},
+  eprint        = {2612.37874},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.37874}
+}
+```

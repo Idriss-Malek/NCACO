@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use NCA-CO in your research, please cite this software.
+message: If you use NCA-CO in your research, please cite the accompanying preprint.
 type: software
 title: 'NCA-CO: Neural Cellular Automata for Combinatorial Optimization'
 authors:
@@ -33,3 +33,17 @@ abstract: Popular heuristics for solving combinatorial optimization problems on 
   contribute to a lower final energy. Across seven benchmarks, NCA-CO achieves the best or joint-best
   result in 20 of 21 time-matched comparisons with the baselines. The learned rule also transfers
   better to unseen graph families than other neural solvers.
+preferred-citation:
+  type: article
+  title: Neural Cellular Automata for Combinatorial Optimization
+  authors:
+  - given-names: Idriss
+    family-names: Malek
+    affiliation: NYU Tandon School of Engineering, New York University
+  - given-names: Abdessalam
+    family-names: Ed-dib
+    affiliation: NYU Tandon School of Engineering, New York University
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.37874
+  url: https://arxiv.org/abs/2612.37874
